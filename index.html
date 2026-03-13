@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Chronica Arcana</title>
+
+<style>
+
+/* CONTENEDOR DEL FONDO */
+
+.fondo{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+background:linear-gradient(
+180deg,
+#020617,
+#0f172a,
+#020617
+);
+}
+
+/* ESTRELLAS */
+
+.estrellas{
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:50px 50px;
+animation:moverEstrellas 120s linear infinite;
+opacity:0.5;
+}
+
+.estrellas2{
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(#a78bfa 1px, transparent 1px);
+background-size:80px 80px;
+animation:moverEstrellas 200s linear infinite;
+opacity:0.3;
+}
+
+/* NIEBLA */
+
+.niebla{
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#1e293b,transparent 70%);
+opacity:0.25;
+animation:niebla 30s infinite alternate;
+}
+
+/* ANIMACIONES */
+
+@keyframes moverEstrellas{
+from{transform:translateY(0)}
+to{transform:translateY(-1000px)}
+}
+
+@keyframes niebla{
+from{transform:translate(-50px,-20px)}
+to{transform:translate(50px,20px)}
+}
+
+
+
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:radial-gradient(circle,#0f172a,#020617);
+color:white;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:40px;
+}
+
+h1{
+font-size:3rem;
+letter-spacing:3px;
+}
+
+header i{
+color:#a78bfa;
+}
+
+/* GRID */
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding:40px;
+}
+
+/* TARJETAS */
+
+.card{
+background:#111827;
+border-radius:15px;
+padding:25px;
+text-align:center;
+position:relative;
+overflow:hidden;
+transition:.4s;
+}
+
+.card:hover{
+transform:scale(1.08);
+}
+
+/* MAGO 🔥 */
+
+.mago{
+border:1px solid #9333ea;
+}
+
+.mago::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:conic-gradient(
+transparent,
+#9333ea,
+transparent,
+#c084fc,
+transparent
+);
+animation:magicSpin 6s linear infinite;
+}
+
+@keyframes magicSpin{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+/* GUERRERO ⚔️ */
+
+.guerrero{
+border:1px solid #f59e0b;
+}
+
+.guerrero::before{
+content:"⚔";
+position:absolute;
+font-size:90px;
+opacity:.1;
+top:10%;
+left:35%;
+animation:sword 2s infinite alternate;
+}
+
+@keyframes sword{
+from{transform:rotate(-10deg)}
+to{transform:rotate(10deg)}
+}
+
+/* ASESINO 🌑 */
+
+.asesino{
+border:1px solid #22c55e;
+}
+
+.asesino::before{
+content:"";
+position:absolute;
+width:150%;
+height:150%;
+background:radial-gradient(circle,#22c55e,transparent);
+opacity:.15;
+animation:shadowMove 5s infinite alternate;
+}
+
+@keyframes shadowMove{
+from{transform:translate(-40px,-20px)}
+to{transform:translate(40px,20px)}
+}
+
+/* CLERIGO ✨ */
+
+.clerigo{
+border:1px solid #facc15;
+}
+
+.clerigo::before{
+content:"✦";
+position:absolute;
+font-size:120px;
+color:#fde047;
+top:-10px;
+right:10px;
+opacity:.3;
+animation:holyPulse 2s infinite alternate;
+}
+
+@keyframes holyPulse{
+from{transform:scale(1)}
+to{transform:scale(1.4)}
+}
+
+/* TEXTO */
+
+h2{
+margin-top:10px;
+}
+
+p{
+font-size:.9rem;
+color:#cbd5e1;
+}
+
+/* BOTON */
+
+button{
+margin-top:15px;
+padding:8px 16px;
+border:none;
+border-radius:8px;
+background:#8b5cf6;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#7c3aed;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fondo">
+<div class="estrellas"></div>
+<div class="estrellas2"></div>
+<div class="niebla"></div>
+</div>
+
+
+
+<header>
+
+<h1>Chronica Arcana</h1>
+
+<p>
+En el mundo de <i>ludus aeternus</i>, héroes buscan gloria,
+poder y cumplir su <i>fatum</i>.
+</p>
+
+</header>
+
+<div class="container">
+
+<!-- MAGO -->
+
+<div class="card mago">
+
+<h2>Aurelius</h2>
+
+<h4>Mago del <i>Ignis</i></h4>
+
+<p>
+Estudioso del <i>arcana mysterium</i>,
+capaz de invocar llamas eternas.
+</p>
+
+<button onclick="historia('mago')">Historia</button>
+
+</div>
+
+<!-- GUERRERO -->
+
+<div class="card guerrero">
+
+<h2>Valeria</h2>
+
+<h4>Guerrera del <i>Ferrum</i></h4>
+
+<p>
+Defensora del honor del <i>ordo militum</i>
+y portadora de una espada legendaria.
+</p>
+
+<button onclick="historia('guerrero')">Historia</button>
+
+</div>
+
+<!-- ASESINO -->
+
+<div class="card asesino">
+
+<h2>Noctis</h2>
+
+<h4>Asesino de <i>Umbra</i></h4>
+
+<p>
+Miembro de una orden secreta
+que vive en el <i>silentium noctis</i>.
+</p>
+
+<button onclick="historia('asesino')">Historia</button>
+
+</div>
+
+<!-- CLERIGO -->
+
+<div class="card clerigo">
+
+<h2>Lumina</h2>
+
+<h4>Clériga de <i>Lux Divina</i></h4>
+
+<p>
+Canaliza la luz del antiguo
+<i>templum aeternum</i>.
+</p>
+
+<button onclick="historia('clerigo')">Historia</button>
+
+</div>
+
+</div>
+
+<script>
+
+function historia(clase){
+
+let texto=""
+
+switch(clase){
+
+case "mago":
+texto="Aurelius busca el 'Codex Ignis', un libro perdido que contiene el poder del ignis aeternum."
+break
+
+case "guerrero":
+texto="Valeria fue campeona del imperio y juró proteger el reino incluso después de su caída."
+break
+
+case "asesino":
+texto="Noctis se mueve entre sombras. Su orden cree en el equilibrio del mundo."
+break
+
+case "clerigo":
+texto="Lumina sirve a la Lux Divina, capaz de sanar heridas y expulsar la oscuridad."
+break
+
+}
+
+alert(texto)
+
+}
+
+</script>
+
+</body>
+</html>
